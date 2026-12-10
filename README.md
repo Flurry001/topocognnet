@@ -36,8 +36,17 @@ curl -LO https://github.com/Flurry001/topocognnet/releases/download/v1.0/topocog
 tar -xf topocognnet_checkpoints.tar     # creates checkpoints/
 ```
 
-The data (about 100 GB) is too large for GitHub. To get it, email Yifan Liu at brn877@mocs.utc.edu. It
-also goes at the repository root:
+The data (about 50 GB) is on Hugging Face at
+[Theratul/topocognnet-data](https://huggingface.co/datasets/Theratul/topocognnet-data), where its
+README describes each part. To download and unpack it:
+
+```bash
+pip install huggingface_hub
+bash scripts/download_data.sh test    # the three test sets only, 16 GB
+bash scripts/download_data.sh         # everything
+```
+
+With the checkpoints and the data in place, the repository root looks like this:
 
 ```
 data/patches/<pool>/<sample>/   32 cm patches for training and the patch-level test
@@ -51,7 +60,7 @@ checkpoints/
 ```
 
 The named sets of surveys are listed in [configs/maps.json](configs/maps.json) and the patch splits in
-[configs/splits/](configs/splits/).
+[configs/splits/](configs/splits/). Questions about the data: Yifan Liu, brn877@mocs.utc.edu.
 
 ## Usage
 
