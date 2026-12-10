@@ -1,0 +1,35 @@
+# Default Patch Reconstructor config.
+# Volume axes are [D=z (depth), H=y, W=x]; z=0 is the ground surface and z grows with depth.
+schema_path: schema.yaml      # relative to this file's directory
+
+volume:
+  # 5 mm isotropic voxels, 0.32 x 0.32 x 0.24 m
+  shape:   [48, 64, 64]            # [D, H, W]
+  spacing: [0.005, 0.005, 0.005]   # (dz, dy, dx) in meters
+  origin:  [0.0, 0.0, 0.0]         # (z0, y0, x0) in meters, surface at z=0
+
+input:
+  # Channel keys, fed to the network in this order:
+  #   bpa             : back-projection (BPA) volume
+  #   bpa_envelope    : Hilbert envelope of bpa along z
+  #   gt_occupancy    : ground-truth occupancy (debugging only)
+  #   depth_pe        : depth ramp along z, an explicit depth prior for separating crossings
+  channels: [gt_occupancy, depth_pe]
+  norm: robust_percentile          # {none, zscore, robust_percentile}
+  # channel_stats from a manifest, or null to compute them at run time
+  channel_stats: null
+
+label:
+  centerline_blur_sigma_vox: 1.0   # sigma of the L heatmap (voxels)
+  junction_blur_sigma_vox:   1.5   # sigma of the J heatmap (voxels)
+  radius_inside_tube:        false # R only on skeleton voxels (true = fill the lumen by EDT)
+  polyline_sample_step_vox:  0.5   # sub-voxel step when rasterizing polylines
+
+augment:
+  enable: true
+  flips_xy: true                   # x and y flips are physically valid
+  flip_z: false                    # never flip depth: it is physically meaningful in GPR
+  rot90_xy: true
+  gauss_noise_std: 0.01
+  trace_dropout_p: 0.0
+  clutter_injection_p: 0.0         # off by default

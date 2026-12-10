@@ -1,0 +1,30 @@
+# Node, edge and material schema of the Patch Reconstructor.
+# Extending any enum below means bumping SCHEMA_VERSION and regenerating the labels.
+schema_version: 1
+
+# Node types carry topology only; degree-2 bends are not nodes.
+node_types:
+  endpoint:        {id: 0, degree: "1",   desc: "pipe end / opening"}
+  branch:          {id: 1, degree: ">=3", desc: "T/Y/X branch; subtype from degree + branch_angles"}
+  structure_port:  {id: 2, degree: ">=1", desc: "pipe entering a structure (box/manhole/machine)"}
+  boundary:        {id: 3, degree: "1",   desc: "virtual node: centerline leaves the patch/volume"}
+
+# Semantic classes of the per-voxel S head.
+# 'structure' voxels are segmented but take no part in the pipe topology;
+# they only create a structure_port node where a pipe enters.
+sem_classes:
+  background: 0
+  pipe:       1
+  structure:  2
+
+# Material classes of the per-voxel M head and the edge 'material' attribute.
+# Material class names.
+material_classes:
+  unknown:  0
+  steel:    1
+  pvc:      2
+  concrete: 3
+  rock:     4
+  air_void: 5
+  water:    6
+  dry_sand: 7

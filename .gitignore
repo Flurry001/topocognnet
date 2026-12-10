@@ -1,0 +1,13 @@
+# data, weights and outputs are distributed separately
+/data/
+/checkpoints/
+/artifacts/
+/runs/
+/runs_*/
+/fullscan/
+/_verify/
+/third_party/3DInvNet/
+__pycache__/
+*.pyc
+*.egg-info/
+.ipynb_checkpoints/

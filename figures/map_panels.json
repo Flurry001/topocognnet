@@ -1,0 +1,43 @@
+{
+ "map_m": 4.0,
+ "out": "runs/figures/map_panels",
+ "panels": [
+  "gt",
+  "bpa",
+  "stitch",
+  "sw",
+  "fin"
+ ],
+ "sets": {
+  "Medium-T": {
+   "maps": [
+    "map_env2_303",
+    "map_env2_315"
+   ],
+   "sw": "runs/sw/reconstructor/test/attr",
+   "stitch": "runs/sw/reconstructor_stitch/test/attr",
+   "fin": "runs/refine/reconstructor/medium_t/final",
+   "bpa": "runs/figures/bpa"
+  },
+  "Heavy-T": {
+   "maps": [
+    "map_env3_109",
+    "map_env3_125"
+   ],
+   "sw": "runs/sw/reconstructor/test/attr",
+   "stitch": "runs/sw/reconstructor_stitch/test/attr",
+   "fin": "runs/refine/reconstructor/heavy_t/final",
+   "bpa": "runs/figures/bpa"
+  },
+  "X-Heavy": {
+   "maps": [
+    "map_env4_056",
+    "map_env4_061"
+   ],
+   "sw": "runs/sw/reconstructor/test/attr",
+   "stitch": "runs/sw/reconstructor_stitch/test/attr",
+   "fin": "runs/refine/reconstructor/xheavy/final",
+   "bpa": "runs/figures/bpa"
+  }
+ }
+}

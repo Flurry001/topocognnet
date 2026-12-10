@@ -1,0 +1,104 @@
+# Scene parameters for patch-scene generation. Axis order is (z, y, x), z = depth.
+
+# Core: the supervised patch volume.
+core:
+  shape:   [48, 64, 64]            # (D, H, W) voxels
+  spacing: [0.005, 0.005, 0.005]   # (dz, dy, dx) m, so 24 x 32 x 32 cm
+  origin:  [0.0, 0.0, 0.0]         # m, z = 0 is the ground surface
+
+# Halo: margin around the core; pipes crossing the core boundary extend into it.
+halo:
+  margin_m:     0.24               # lateral margin, m
+  pml_m:        0.05               # absorbing boundary thickness, not supervised
+  n_neighbor_pipes_min: 2          # neighboring pipes in the halo
+  n_neighbor_pipes_max: 5
+
+# Depth prior: a shallow and a deep layer, plus depth ramps.
+depth_layers:
+  shallow:  [0.04, 0.07]           # m
+  deep:     [0.15, 0.20]           # m
+  riser_z_range: [0.04, 0.20]      # start and end depth of depth ramps
+  layer_min_separation_m: 0.07     # min z gap between layers
+
+# Pipe radius classes in meters (comments give diameters).
+radius:
+  thin:    [0.010, 0.015]          # 2 - 3 cm, service lines
+  normal:  [0.0175, 0.0275]        # 3.5 - 5.5 cm, water and gas
+  thick:   [0.030, 0.040]          # 6 - 8 cm, mains
+  xthick:  [0.040, 0.050]          # 8 - 10 cm, trunks
+  thin_prob:   0.20
+  normal_prob: 0.45
+  thick_prob:  0.25
+  xthick_prob: 0.10
+
+# Material prior. All branches of one connected pipe share a material (see topology.py).
+materials:
+  weights:
+    STEEL:    0.40
+    PVC:      0.40
+    CONCRETE: 0.20
+# A branch radius is at most trunk radius times this ratio.
+branch_radius_ratio_max: 1.0
+
+# Complexity tiers. Family weights set the seed shapes per tier.
+difficulty_tiers:
+  simple:
+    n_primitives: [1, 2]
+    junction_prob:    0.20
+    parallel_prob:    0.0
+    riser_prob:       0.0
+    crossing_prob:    0.0
+    multi_branch_prob: 0.0
+    n_distractors:    0
+    family_weights:
+      straight: 0.40
+      l_shape:  0.40
+      t_junction: 0.15
+      y_junction: 0.05
+  medium:
+    n_primitives: [8, 11]
+    junction_prob:    0.55
+    parallel_prob:    0.28
+    riser_prob:       0.18
+    crossing_prob:    0.18
+    multi_branch_prob: 0.12
+    n_distractors:    [1, 2]
+    family_weights:
+      straight: 0.10
+      l_shape:  0.20
+      t_junction: 0.25
+      y_junction: 0.20
+      x_cross:    0.15
+      multi_hub:  0.10
+  complex:
+    n_primitives: [10, 14]
+    junction_prob:    0.70
+    parallel_prob:    0.40
+    riser_prob:       0.25
+    crossing_prob:    0.25
+    multi_branch_prob: 0.25
+    n_distractors:    [2, 4]
+    family_weights:
+      straight: 0.05
+      l_shape:  0.10
+      t_junction: 0.20
+      y_junction: 0.20
+      x_cross:    0.20
+      multi_hub:  0.25
+
+# Junction port templates.
+junction_templates:
+  T:        {degree: 3, port_angles_deg: [0, 90, 180]}
+  Y:        {degree: 3, port_angles_deg: [-60, 60, 180]}     # symmetric
+  skew_Y:   {degree: 3, port_angles_deg: [-45, 70, 180]}     # asymmetric
+  X:        {degree: 4, port_angles_deg: [0, 90, 180, 270]}
+  skew_X:   {degree: 4, port_angles_deg: [0, 80, 180, 260]}
+  five_way: {degree: 5, port_angles_deg: [0, 72, 144, 216, 288]}
+
+# Geometric constraints.
+constraints:
+  collision_margin_m:    0.015     # min gap between pipes away from junctions
+  min_bend_radius_m:     0.10      # min bend radius of one pipe
+  parallel_offset_m:     0.08      # center spacing of parallel pipes
+  near_miss_offset_m:    0.025     # near-miss spacing = radius + this
+  cross_layer_dz_min_m:  0.05      # min z gap for unconnected crossings
