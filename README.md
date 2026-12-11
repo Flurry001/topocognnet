@@ -13,6 +13,31 @@ Sliding-window fusion merges the patches into one field for the whole survey, an
 the graph extracted from it. The Corruption Injector is only used in training, where it makes broken and
 clean graph pairs for the Graph Refiner.
 
+## Dataset
+
+We release the data used in the paper on Hugging Face:
+**[Theratul/topocognnet-data](https://huggingface.co/datasets/Theratul/topocognnet-data)** (about 50 GB,
+CC BY 4.0). It is synthetic GPR data simulated with gprMax. Every scan comes with voxel labels and the
+ground-truth pipe network as a graph, so it can be used to train or test any GPR pipe detection or
+reconstruction method, not only ours. You are welcome to download it and use it as a benchmark for your
+own work.
+
+The scenes are buried pipe networks in soil, scanned by a 16 by 16 antenna grid at 2 cm spacing. A survey
+covers 4 m by 4 m. Soil, clutter and noise define four tiers:
+
+| Tier | Soil and clutter | Released as |
+|---|---|---|
+| Light | dry soil, no rocks, mesh or pavement | 5 000 training patches, 20 training surveys |
+| Medium | moister soil, rocks, some reinforcing mesh and pavement, antenna jitter | 12 000 training patches, 200 training surveys, Medium-T test set (20 surveys) |
+| Heavy | wetter and more clayey soil, more rocks, mesh and pavement | 4 999 test patches, Heavy-T test set (40 surveys) |
+| X-Heavy | Heavy soil plus dense clutter, tree roots, objects above ground, 20 dB noise | X-Heavy test set (64 surveys) |
+
+Light and Medium are for training, Heavy and X-Heavy only for testing. In the 124 test surveys every
+location is scanned, including areas without pipes, so false detections can be measured too. The dataset
+page lists the full settings of each tier and the file format. To score your own reconstructions the same
+way as in the paper, save one graph per survey as `<survey>_swgraph.json` in the format described under
+Usage and run `scripts/04_eval_maps.sh` on that folder.
+
 ## Installation
 
 ```bash
@@ -36,9 +61,7 @@ curl -LO https://github.com/Flurry001/topocognnet/releases/download/v1.0/topocog
 tar -xf topocognnet_checkpoints.tar     # creates checkpoints/
 ```
 
-The data (about 50 GB) is on Hugging Face at
-[Theratul/topocognnet-data](https://huggingface.co/datasets/Theratul/topocognnet-data), where its
-README describes each part. To download and unpack it:
+The [dataset](#dataset) is downloaded and unpacked with:
 
 ```bash
 pip install huggingface_hub
